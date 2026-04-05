@@ -1,0 +1,36 @@
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #f4f6f9;
+}
+
+/* Cards */
+.card {
+    border-radius: 15px;
+    border: none;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.02);
+}
+
+/* Buttons */
+.btn {
+    border-radius: 10px;
+}
+
+/* Table */
+table {
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* Headings */
+h2 {
+    font-weight: 600;
+}
+
+/* Navbar links */
+.nav-link:hover {
+    color: #00d4ff !important;
+}

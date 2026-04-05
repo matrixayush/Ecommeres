@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="mb-4">📂 Dataset Explorer</h2>
+
+<div class="card p-4 shadow">
+
+    <form method="POST">
+
+        <label class="form-label"><b>Select Dataset</b></label>
+
+        <select name="dataset" class="form-select">
+            {% for d in datasets %}
+                <option value="{{ d }}">{{ d }}</option>
+            {% endfor %}
+        </select>
+
+        <br>
+
+        <button class="btn btn-primary w-100">🚀 Load Dataset</button>
+
+    </form>
+
+</div>
+
+{% if selected %}
+
+<hr>
+
+<div class="card p-4 shadow mt-4">
+
+    <h4>📌 Selected: {{ selected }}</h4>
+
+    <h5 class="mt-3">Columns:</h5>
+
+    <div class="row">
+        {% for col in columns %}
+            <div class="col-md-3">
+                <span class="badge bg-secondary p-2 m-1">{{ col }}</span>
+            </div>
+        {% endfor %}
+    </div>
+
+</div>
+
+<div class="card p-4 shadow mt-4">
+
+    <h5>📊 Sample Data</h5>
+
+    {{ sample | safe }}
+
+</div>
+
+<div class="mt-4 d-flex gap-2">
+
+    <a href="/analyze/{{ selected }}" class="btn btn-success">📊 Analyze</a>
+
+    <a href="/view/{{ selected }}" class="btn btn-primary">📄 View</a>
+
+    <a href="/filter/{{ selected }}" class="btn btn-warning">🔍 Filter</a>
+
+</div>
+
+{% endif %}
+
+{% endblock %}

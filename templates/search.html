@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="mb-4">Search Sales by Category</h2>
+
+<div class="card p-4 shadow-sm">
+
+    <form method="POST">
+
+        <label class="form-label"><b>Select Category</b></label>
+
+        <select name="category" class="form-select">
+            {% for cat in categories %}
+                <option value="{{ cat }}">{{ cat }}</option>
+            {% endfor %}
+        </select>
+
+        <br>
+
+        <button class="btn btn-primary w-100">Show Data</button>
+
+    </form>
+
+</div>
+
+{% endblock %}

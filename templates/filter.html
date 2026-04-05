@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Filter Dataset</h2>
+
+<form method="POST">
+
+    <label>Select Column</label>
+    <select name="column" class="form-select">
+        {% for col in columns %}
+            <option value="{{ col }}">{{ col }}</option>
+        {% endfor %}
+    </select>
+
+    <br>
+
+    <input name="value" class="form-control" placeholder="Enter value">
+
+    <br>
+
+    <button class="btn btn-primary">Apply Filter</button>
+
+</form>
+
+{% endblock %}
